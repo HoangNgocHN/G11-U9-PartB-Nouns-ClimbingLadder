@@ -2,7 +2,7 @@
  * ===================================================
  *  DATA.JS - Vocabulary Data for Climbing Ladder Game
  *  Unit 9: Social Issues - Grade 11
- *  Source: Part A - Verbs & Adjectives (14 words)
+ *  Source: Part B - Nouns (13 words)
  * ===================================================
  *  Moi object chua:
  *    - id:       dinh danh duy nhat
@@ -13,18 +13,17 @@
  */
 
 const vocabData = [
-    { id: 1,  word: "admit",        meaning: "thừa nhận",       audio: "audio/admit.mp3" },
-    { id: 2,  word: "avoid",        meaning: "tránh",            audio: "audio/avoid.mp3" },
-    { id: 3,  word: "carry out",    meaning: "thực hiện",        audio: "audio/carry%20out.mp3" },
-    { id: 4,  word: "consider",     meaning: "cân nhắc",         audio: "audio/consider.mp3" },
-    { id: 5,  word: "deal with",    meaning: "giải quyết",       audio: "audio/deal%20with.mp3" },
-    { id: 6,  word: "experience",   meaning: "trải nghiệm",      audio: "audio/experience.mp3" },
-    { id: 7,  word: "famous",       meaning: "nổi tiếng",        audio: "audio/famous.mp3" },
-    { id: 8,  word: "fit in",       meaning: "hòa nhập",         audio: "audio/fit%20in.mp3" },
-    { id: 9,  word: "grow up",      meaning: "lớn lên",          audio: "audio/grow%20up.mp3" },
-    { id: 10, word: "major",        meaning: "quan trọng, chính", audio: "audio/major.mp3" },
-    { id: 11, word: "provide",      meaning: "cung cấp",         audio: "audio/provide.mp3" },
-    { id: 12, word: "serious",      meaning: "nghiêm trọng",     audio: "audio/serious.mp3" },
-    { id: 13, word: "struggle",     meaning: "đấu tranh",        audio: "audio/struggle.mp3" },
-    { id: 14, word: "suggest",      meaning: "đề xuất, gợi ý",   audio: "audio/suggest.mp3" }
+    { id: 1,  word: "the odd one out",     meaning: "người/vật khác biệt",          audio: "audio/the%20odd%20one%20out.mp3" },
+    { id: 2,  word: "influence",            meaning: "ảnh hưởng",                    audio: "audio/influence.mp3" },
+    { id: 3,  word: "game centres",         meaning: "trung tâm trò chơi",           audio: "audio/game%20centres.mp3" },
+    { id: 4,  word: "effects",              meaning: "tác động",                     audio: "audio/effects.mp3" },
+    { id: 5,  word: "peer pressure",        meaning: "áp lực đồng trang lứa",       audio: "audio/peer%20pressure.mp3" },
+    { id: 6,  word: "depression",           meaning: "trầm cảm",                    audio: "audio/depression.mp3" },
+    { id: 7,  word: "self-confidence",      meaning: "sự tự tin",                   audio: "audio/self-confidence.mp3" },
+    { id: 8,  word: "distance",             meaning: "khoảng cách",                 audio: "audio/distance.mp3" },
+    { id: 9,  word: "school performance",   meaning: "kết quả học tập",             audio: "audio/school%20performance.mp3" },
+    { id: 10, word: "social issues",        meaning: "vấn đề xã hội",              audio: "audio/social%20issues.mp3" },
+    { id: 11, word: "teenage smokers",      meaning: "thanh thiếu niên hút thuốc",  audio: "audio/teenage%20smokers.mp3" },
+    { id: 12, word: "adult",                meaning: "người trưởng thành",          audio: "audio/adult.mp3" },
+    { id: 13, word: "situation",            meaning: "tình huống",                  audio: "audio/situation.mp3" }
 ];

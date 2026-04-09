@@ -242,6 +242,7 @@ function handleAnswer(selectedMeaning, btnEl) {
 
     if (isCorrect) {
         // ===== CORRECT — climb up =====
+        playSfx("correct");
         btnEl.classList.add("correct");
         correctCount++;
         currentStep++;
@@ -262,6 +263,7 @@ function handleAnswer(selectedMeaning, btnEl) {
 
     } else {
         // ===== WRONG — fall down =====
+        playSfx("wrong");
         btnEl.classList.add("wrong");
         wrongCount++;
 
@@ -298,9 +300,44 @@ function handleAnswer(selectedMeaning, btnEl) {
 }
 
 // ==================== AUDIO ====================
+
+// --- Web Audio API: Sound effects (correct / wrong) ---
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playSfx(type) {
+    // Resume context (required after user gesture)
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    const gain = audioCtx.createGain();
+    gain.connect(audioCtx.destination);
+
+    if (type === "correct") {
+        // Pleasant ascending ding — 2 short tones
+        gain.gain.value = 0.6;
+        [523, 784].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            osc.connect(gain);
+            osc.start(audioCtx.currentTime + i * 0.12);
+            osc.stop(audioCtx.currentTime + i * 0.12 + 0.15);
+        });
+    } else {
+        // Buzzer — low harsh tone
+        gain.gain.value = 0.5;
+        const osc = audioCtx.createOscillator();
+        osc.type = "square";
+        osc.frequency.value = 180;
+        osc.connect(gain);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.35);
+    }
+}
+
 function playAudio(src) {
     stopAudio();
     currentAudio = new Audio(src);
+    currentAudio.volume = 1.0;
     replayEl.classList.add("playing");
     currentAudio.addEventListener("ended", () => replayEl.classList.remove("playing"));
     currentAudio.play().catch(err => {
